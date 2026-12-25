@@ -1,0 +1,18 @@
+name: Build iOS
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ryanhcode/sable
+      - run: |
+          cd sable_rapier/src/main/rust
+          rustup target add aarch64-apple-ios
+          cargo build --release --target aarch64-apple-ios -p sable_rapier
+          cp target/aarch64-apple-ios/release/libsable_rapier.dylib "$GITHUB_WORKSPACE/libsable_rapier_ios.dylib"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sable-ios
+          path: libsable_rapier_ios.dylib
